@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-015310-3301-BurmesterKuhnAriCoproductFiltration",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H=\\mathbb Q\\langle v_0,v_1,\\ldots\\rangle$ be the algebra of finite rational word polynomials with concatenation. For a word $w=v_{i_1}\\cdots v_{i_d}$ and $k\\ge 0$, define its $k$-level by $\\lambda_k(w)=d-\\#\\{j:i_j=k\\}$. For $r\\ge 0$, let $F_r^k=\\operatorname{span}_{\\mathbb Q}\\{w:\\lambda_k(w)\\le r\\}$ and let $\\iota_r^k:F_r^k\\to H$ be the inclusion. Prove that for all $k,r\\in\\mathbb N$ and all $P\\in F_r^k$, the original ari coproduct satisfies\n$$\n\\Delta_a(P)\\in \\operatorname{im}\\bigl(\\mathrm{id}_H\\otimes\\iota_r^k:H\\otimes_{\\mathbb Q} F_r^k\\longrightarrow H\\otimes_{\\mathbb Q} H\\bigr).\n$$",
+          "title": "Burmester–Kühn Conjecture 4.29 on the right-factor level filtration of the ari coproduct",
+          "value": "The inclusion bounds the number of letters other than a chosen generator in every right word with nonzero coefficient in the coproduct. The bound works uniformly for all generators and filtration levels."
+        },
+        "zh": {
+          "statement": "设 $H=\\mathbb Q\\langle v_0,v_1,\\ldots\\rangle$ 为以拼接为乘法的有限有理词多项式代数。对词 $w=v_{i_1}\\cdots v_{i_d}$ 和 $k\\ge 0$，定义其 $k$ 级别为 $\\lambda_k(w)=d-\\#\\{j:i_j=k\\}$。对 $r\\ge 0$，令 $F_r^k=\\operatorname{span}_{\\mathbb Q}\\{w:\\lambda_k(w)\\le r\\}$，并记包含映射为 $\\iota_r^k:F_r^k\\to H$。证明对任意 $k,r\\in\\mathbb N$ 和 $P\\in F_r^k$，原文的 ari 余乘积满足\n$$\n\\Delta_a(P)\\in \\operatorname{im}\\bigl(\\mathrm{id}_H\\otimes\\iota_r^k:H\\otimes_{\\mathbb Q} F_r^k\\longrightarrow H\\otimes_{\\mathbb Q} H\\bigr).\n$$",
+          "title": "ari 余乘积的右因子级别过滤（Burmester–Kühn 猜想 4.29）",
+          "value": "该包含关系控制余乘积中系数非零的右侧词含有多少个不同于指定生成元的字母，并对所有生成元和过滤级统一成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Annika Burmester",
+          "Ulf Kühn"
+        ],
+        "locator": "§4.4, Conjecture 4.29, printed p. 34 (PDF p. 34).",
+        "path": "README.md",
+        "prior_credit": "Burmester and Kühn posed the conjecture in arXiv:2504.19661v1. The TrureTuring theorem AriCoproductFiltration.result at the cited revision proves the complete right-factor filtration inclusion for the original ari coproduct.",
+        "revision": "3234637925d91cc0da083a216cf7224eefde7132",
+        "sha256": "383abdf155c5ba54d60786577345a02ea53ba0e187e44c7bb85f9d23d0bf04c8"
+      },
+      "state": "preparing",
+      "target_digest": "6516406aca2edada8139e838d6cf43709d591e0280d75a76eb63a882b61dc776"
+    }
+  }
 }
