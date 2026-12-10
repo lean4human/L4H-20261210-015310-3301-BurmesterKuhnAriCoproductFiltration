@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty sequence represents the unit word. The zero polynomial belongs to the algebra and has empty support.",
+      "clause": "word-algebra",
+      "conclusion": "The conjecture concerns the original rational concatenation algebra, which is the common domain of the coproduct and the filtration.",
+      "definitions": "FreeMonoid ℕ is the monoid of finite sequences under concatenation. MonoidAlgebra ℚ is its rational linearization in the ordinary word basis.",
+      "dependencies": "Section 2.1 and equation (18) supply the ordinary word algebra and pairing. Theorem 4.30 specifies the alphabet V.",
+      "hypotheses": "The coefficient field is ℚ and the alphabet runs over all natural indices, including zero, as in the source example.",
+      "nonvacuity": "The empty word and every single letter are actual basis elements, and their finite linear combinations admit arbitrary rational coefficients.",
+      "quantifiers": "Every finite word in the natural-index alphabet is a basis index. The algebra contains all finite rational linear combinations of these words.",
+      "scope_and_credit": "Burmester and Kühn use this carrier for Conjecture 4.29, and the fixed TrureTuring result has the same finite-word carrier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word has level zero. At k = 0 the count measures positive-index letters, and every power of vₖ has level zero.",
+      "clause": "level",
+      "conclusion": "The natural number returned by level measures exactly the count used in the paper’s right-factor inequality.",
+      "definitions": "Subtracting the occurrences of k from the word length gives the complementary count w.countP’ of letters with index distinct from k.",
+      "dependencies": "The count uses only finite words and the decidable comparison of natural indices. Its source is Conjecture 4.29 on p. 34.",
+      "hypotheses": "The index k and the indices of all letters are natural numbers. Each repeated occurrence counts as a separate position.",
+      "nonvacuity": "A word consisting of vₖ has level zero, while a one-letter word vⱼ with j distinct from k has level one.",
+      "quantifiers": "The definition applies to each natural index k and every finite word of any length.",
+      "scope_and_credit": "The level belongs to Burmester and Kühn’s original conjecture. Proposition 4.27 concerns the separately defined maximum-index filtration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The level-zero subspace is spanned by the powers of vₖ with the empty power included. Zero belongs to every filtration subspace.",
+      "clause": "filtration",
+      "conclusion": "Monotonicity of the generator condition makes this an increasing filtration and its members are finite rational sums of qualifying words.",
+      "definitions": "Submodule.span over ℚ of the specified word-basis image is the rational span. The subtype map is its natural inclusion into H.",
+      "dependencies": "Conjecture 4.29 extends the word levels to an increasing filtration on the rational word algebra. The Lean span implements this extension.",
+      "hypotheses": "The generator inequality is weak, including words at exact level r. Membership of the input polynomial is in the whole span.",
+      "nonvacuity": "Every filtration contains the unit and vₖ. Level one also contains each letter vⱼ whose index differs from k.",
+      "quantifiers": "For every pair of natural numbers k and r, the generators range over all words with k-level at most r.",
+      "scope_and_credit": "The filtration uses the complete scope of the paper’s assertion. The fixed proof gives the same span formula for arbitrary k and r.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the pair of empty words and every pair involving v₀ in either component are covered.",
+      "clause": "unit-and-base-field",
+      "conclusion": "Each ordered pair determines an ordinary coefficient in the algebraic tensor product, whose elements have finite tensor-basis support.",
+      "definitions": "The monoid unit is the empty word. The tensorProduct of the two ordinary rational bases is the basis of H ⊗[ℚ] H.",
+      "dependencies": "Equation (18) gives ordinary word coefficients, and the tensor pairing after Definition 1.20 takes the product of the two word coefficients.",
+      "hypotheses": "The full alphabet includes v₀ and the tensor product is algebraic over the same rational field as the word algebra.",
+      "nonvacuity": "The tensor basis contains the pair of empty words and the pair (v₀, v₀), giving elements of the actual rational tensor product.",
+      "quantifiers": "The tensor coordinates range over all ordered pairs of words, with the empty word available in either component.",
+      "scope_and_credit": "The ambient conventions are those of the ari Hopf pair described by Burmester and Kühn in Theorem 4.30.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word acts identically, a nonempty word acts by zero on v₀, and Definition 4.2 gives zero for mixed zero indices in a binomial factor.",
+      "clause": "original-transpose",
+      "conclusion": "Equality in every ordinary tensor-basis coordinate determines D pointwise as the original Δₐ and requires realization in the algebraic tensor product.",
+      "definitions": "The pairing is the ordinary coefficient pairing. The ari product uses ordered primitive unshuffle and the generator action with signed ari multiplicities.",
+      "dependencies": "Definition 1.20 and Remark 1.22 give the transpose. Equation (18), Proposition 2.1, Definition 4.2 and the first equality in the proof of Proposition 4.19 identify its inputs.",
+      "hypotheses": "The existential obligation requires the transpose identity itself. The product assigns letters of its left input to ordered slots associated to the right input.",
+      "nonvacuity": "Taking P and both basis words to be the unit forces coefficient one on the pair of empty words, ruling out a zero-map witness.",
+      "quantifiers": "A single rational linear D must realize the identity for every P in H and every ordered pair of basis words A and B.",
+      "scope_and_credit": "The ari product and its dual are taken from the source construction in the paper. TrureTuring provides delta and delta_coefficient as the finite ordinary transpose.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication covers k = 0, r = 0, the empty word, and P = 0. The left factor may be any finite rational word polynomial.",
+      "clause": "right-factor-preservation",
+      "conclusion": "The tensor inclusion means each nonzero word-pair coordinate has right word of level at most r, independently of the chosen Sweedler decomposition.",
+      "definitions": "TensorProduct.map takes the identity on the left and the filtration subtype on the right. LinearMap.range gives its image.",
+      "dependencies": "The ordinary tensor basis identifies the range with the span of pairs having qualifying right words. Linearity extends the source word bound to arbitrary finite inputs.",
+      "hypotheses": "The only filtration hypothesis is P ∈ filtration k r. The same k and r occur in the conclusion for every qualifying rational polynomial.",
+      "nonvacuity": "For each k and r the antecedent holds for P = 1 and P = vₖ. At r = 0 a right word vⱼ with j distinct from k lies outside the filtration.",
+      "quantifiers": "For every k and r in ℕ and every P in H, the hypothesis on P implies the same level bound for the right tensor factor of D P.",
+      "scope_and_credit": "This is all of Conjecture 4.29 by Burmester and Kühn, including the single-letter consequence. TrureTuring’s result proves the positive direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9de00e56a6edd4c4a82a68cd723c3cecdb5f1ecead6b4cf8dc9cc917482a0283",
+  "repository": "lean4human/L4H-20261210-015310-3301-BurmesterKuhnAriCoproductFiltration",
+  "reviewer_operation": "site-review-is8RuW5-M8-gtSQpDcE_YOygxpBTNvyjZaOSpo1QBxU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The p. 34 conjecture asserts the increasing k-level bound under the original ari coproduct. The full rational concatenation algebra includes v₀ and the unit. The complementary count gives the stated level for every k, and spanning the qualifying words gives each increasing filtration term. The source identities for the product and its ordinary dual specify the algebraic transpose through every word-pair coordinate. The final image condition bounds the right factor at the input level, with linearity extending the word bound to the full subspace. The following examples are consequences within these quantifiers.",
+  "source_digest": "383abdf155c5ba54d60786577345a02ea53ba0e187e44c7bb85f9d23d0bf04c8",
+  "target_id": "proposition"
+}
