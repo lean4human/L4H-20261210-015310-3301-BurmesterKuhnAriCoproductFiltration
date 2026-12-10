@@ -24,6 +24,30 @@
           "value": "该包含关系控制余乘积中系数非零的右侧词含有多少个不同于指定生成元的字母，并对所有生成元和过滤级统一成立。"
         }
       },
+      "review": {
+        "boundary_cases": "Both k = 0 and r = 0 are included. The empty word is the unit and has level zero. The transpose formula admits unit tensor factors and the zero polynomial.",
+        "correspondence": {
+          "conclusion": "For every natural k and r and P in Fᵏᵣ, the specified coproduct of P belongs to the image of the tensor map with the identity on the left and the inclusion of Fᵏᵣ on the right.",
+          "correspondence": "The range is spanned by ordinary tensor basis pairs whose right word has level at most r. Linearity expresses the same bound on the increasing filtration of the full rational word algebra.",
+          "definitions": "The carrier is the rational concatenation algebra with every vᵢ for i ≥ 0. The levels count positions differing from k. The filtration takes rational spans and the coproduct is the ordinary transpose of the ari Grossman–Larson product.",
+          "hypotheses": "The input hypothesis is membership in the indicated filtration term. The transpose coefficients characterize one linear coproduct over the full algebra. The assertion is unconditional.",
+          "reviewer": "site-review-is8RuW5-M8-gtSQpDcE_YOygxpBTNvyjZaOSpo1QBxU",
+          "scope": "This is the full original ari filtration conjecture. The level-zero consequence and the k = 2 illustration immediately following it are specializations of this scope.",
+          "source_statement": "Conjecture 4.29 in §4.4 of arXiv:2504.19661v1, printed and PDF p. 34, defines k-level, extends it to an increasing filtration and bounds the right Sweedler factor of the original ari coproduct."
+        },
+        "dependencies": "Definition 4.2 controls mixed zero indices, Proposition 4.19 identifies the generator action, Proposition 2.1 gives the product, and Definition 1.20, equation (18) and Theorem 4.30 identify the duality.",
+        "domains": "The indices and levels range over all ℕ. Words are finite and may be empty. Polynomials have finite rational support, and all tensors are algebraic over ℚ.",
+        "evidence": {
+          "audit_sha256": "f88f21a6e584cd07c7fb23473fed3ec79cbf36b90d98515145477fda05942503",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9de00e56a6edd4c4a82a68cd723c3cecdb5f1ecead6b4cf8dc9cc917482a0283"
+        },
+        "nonvacuity": "Each filtration accepts the unit and powers of vₖ. The transpose identity forces the unit coordinate when all three words are empty, so the witness carries nonzero coefficients.",
+        "preparer": "site-publication-3234637925d91cc0da083a216cf7224eefde7132",
+        "reviewer": "site-review-is8RuW5-M8-gtSQpDcE_YOygxpBTNvyjZaOSpo1QBxU",
+        "source_sha256": "383abdf155c5ba54d60786577345a02ea53ba0e187e44c7bb85f9d23d0bf04c8",
+        "target_digest": "6516406aca2edada8139e838d6cf43709d591e0280d75a76eb63a882b61dc776"
+      },
       "source": {
         "authors": [
           "Annika Burmester",
@@ -35,7 +59,7 @@
         "revision": "3234637925d91cc0da083a216cf7224eefde7132",
         "sha256": "383abdf155c5ba54d60786577345a02ea53ba0e187e44c7bb85f9d23d0bf04c8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6516406aca2edada8139e838d6cf43709d591e0280d75a76eb63a882b61dc776"
     }
   }

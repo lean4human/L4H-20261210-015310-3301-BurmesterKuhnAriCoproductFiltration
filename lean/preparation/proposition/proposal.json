@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H=\\mathbb Q\\langle v_0,v_1,\\ldots\\rangle$ be the algebra of finite rational word polynomials with concatenation.",
+      "id": "word-algebra",
+      "lean_fragment": "abbrev BurmesterKuhnAri.Word := FreeMonoid ℕ\nabbrev BurmesterKuhnAri.H := MonoidAlgebra ℚ BurmesterKuhnAri.Word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a word $w=v_{i_1}\\cdots v_{i_d}$ and $k\\ge 0$, define its $k$-level by $\\lambda_k(w)=d-\\#\\{j:i_j=k\\}$.",
+      "id": "level",
+      "lean_fragment": "def BurmesterKuhnAri.level (k : ℕ) (w : Word) : ℕ :=\n  w.countP' (· ≠ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $r\\ge 0$, let $F_r^k=\\operatorname{span}_{\\mathbb Q}\\{w:\\lambda_k(w)\\le r\\}$ and let $\\iota_r^k:F_r^k\\to H$ be the inclusion.",
+      "id": "filtration",
+      "lean_fragment": "noncomputable def BurmesterKuhnAri.filtration (k r : ℕ) : Submodule ℚ H :=\n  Submodule.span ℚ (wordBasis '' {w | level k w ≤ r})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The alphabet includes $v_0$, and the empty word is the unit of $H$. All tensor products are algebraic over $\\mathbb Q$.",
+      "id": "unit-and-base-field",
+      "lean_fragment": "noncomputable def BurmesterKuhnAri.tensorBasis :\n    Module.Basis (Word × Word) ℚ (H ⊗[ℚ] H) :=\n  wordBasis.tensorProduct wordBasis",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coproduct $\\Delta_a$ is the ordinary word-basis transpose of the ari Grossman–Larson product $\\star_a$. For words $A,B$, the coefficient of $A\\otimes B$ in $\\Delta_a(P)$ is $\\langle P,A\\star_a B\\rangle$, where the word basis is orthonormal for the rational bilinear pairing.",
+      "id": "original-transpose",
+      "lean_fragment": "  ∃ D : H →ₗ[ℚ] H ⊗[ℚ] H,\n    (∀ (P : H) (A B : Word),\n      tensorBasis.repr (D P) (A, B) = pairing P (star (wordBasis A) (wordBasis B))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for all $k,r\\in\\mathbb N$ and all $P\\in F_r^k$, the original ari coproduct satisfies\n$$\n\\Delta_a(P)\\in \\operatorname{im}\\bigl(\\mathrm{id}_H\\otimes\\iota_r^k:H\\otimes_{\\mathbb Q} F_r^k\\longrightarrow H\\otimes_{\\mathbb Q} H\\bigr).\n$$",
+      "id": "right-factor-preservation",
+      "lean_fragment": "∀ (k r : ℕ) (P : H), P ∈ filtration k r → D P ∈ rightFiltrationImage k r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3234637925d91cc0da083a216cf7224eefde7132",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the ordinary transpose by all word-pair coefficients and states right-factor preservation as membership in a natural algebraic tensor image for every level.",
+      "credit": "Annika Burmester and Ulf Kühn posed Conjecture 4.29 in arXiv:2504.19661v1. TrureTuring supplies the complete positive Lean result at commit 127a4c4469f9961df7d842b65d95551a569210a7.",
+      "motivation": "The k-level counts letters away from a chosen generator. The conjecture asks how the original ari coproduct controls that count in its right factor.",
+      "statement": "Let $H=\\mathbb Q\\langle v_0,v_1,\\ldots\\rangle$ be the algebra of finite rational word polynomials with concatenation. For a word $w=v_{i_1}\\cdots v_{i_d}$ and $k\\ge 0$, define its $k$-level by $\\lambda_k(w)=d-\\#\\{j:i_j=k\\}$. For $r\\ge 0$, let $F_r^k=\\operatorname{span}_{\\mathbb Q}\\{w:\\lambda_k(w)\\le r\\}$ and let $\\iota_r^k:F_r^k\\to H$ be the inclusion. Prove that for all $k,r\\in\\mathbb N$ and all $P\\in F_r^k$, the original ari coproduct satisfies\n$$\n\\Delta_a(P)\\in \\operatorname{im}\\bigl(\\mathrm{id}_H\\otimes\\iota_r^k:H\\otimes_{\\mathbb Q} F_r^k\\longrightarrow H\\otimes_{\\mathbb Q} H\\bigr).\n$$",
+      "title": "Burmester–Kühn Conjecture 4.29 on the right-factor level filtration of the ari coproduct"
+    },
+    "zh": {
+      "contribution": "冻结目标以全部普通词基坐标刻画 ari 转置，并用自然线性映射的像表述代数张量积中任意级别的右因子包含关系。",
+      "credit": "Annika Burmester 与 Ulf Kühn 在 arXiv:2504.19661v1 第 34 页提出猜想 4.29。完整的正向 Lean 解答归于固定提交 127a4c4469f9961df7d842b65d95551a569210a7 的 TrureTuring 声明。",
+      "motivation": "指定生成元后，级别统计词中其余生成元的出现次数。猜想问原文的 ari 余乘积能否在右张量因子中保留这一上界。",
+      "statement": "设 $H=\\mathbb Q\\langle v_0,v_1,\\ldots\\rangle$ 为以拼接为乘法的有限有理词多项式代数。对词 $w=v_{i_1}\\cdots v_{i_d}$ 和 $k\\ge 0$，定义其 $k$ 级别为 $\\lambda_k(w)=d-\\#\\{j:i_j=k\\}$。对 $r\\ge 0$，令 $F_r^k=\\operatorname{span}_{\\mathbb Q}\\{w:\\lambda_k(w)\\le r\\}$，并记包含映射为 $\\iota_r^k:F_r^k\\to H$。证明对任意 $k,r\\in\\mathbb N$ 和 $P\\in F_r^k$，原文的 ari 余乘积满足\n$$\n\\Delta_a(P)\\in \\operatorname{im}\\bigl(\\mathrm{id}_H\\otimes\\iota_r^k:H\\otimes_{\\mathbb Q} F_r^k\\longrightarrow H\\otimes_{\\mathbb Q} H\\bigr).\n$$",
+      "title": "ari 余乘积的右因子级别过滤（Burmester–Kühn 猜想 4.29）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-015310-3301-BurmesterKuhnAriCoproductFiltration",
+  "review_scope": {
+    "boundary_cases": "Both k = 0 and r = 0 are included. The empty word is the unit and has level zero. The transpose formula admits unit tensor factors and the zero polynomial.",
+    "correspondence": {
+      "conclusion": "For every natural k and r and P in Fᵏᵣ, the specified coproduct of P belongs to the image of the tensor map with the identity on the left and the inclusion of Fᵏᵣ on the right.",
+      "correspondence": "The range is spanned by ordinary tensor basis pairs whose right word has level at most r. Linearity expresses the same bound on the increasing filtration of the full rational word algebra.",
+      "definitions": "The carrier is the rational concatenation algebra with every vᵢ for i ≥ 0. The levels count positions differing from k. The filtration takes rational spans and the coproduct is the ordinary transpose of the ari Grossman–Larson product.",
+      "hypotheses": "The input hypothesis is membership in the indicated filtration term. The transpose coefficients characterize one linear coproduct over the full algebra. The assertion is unconditional.",
+      "reviewer": "site-review-is8RuW5-M8-gtSQpDcE_YOygxpBTNvyjZaOSpo1QBxU",
+      "scope": "This is the full original ari filtration conjecture. The level-zero consequence and the k = 2 illustration immediately following it are specializations of this scope.",
+      "source_statement": "Conjecture 4.29 in §4.4 of arXiv:2504.19661v1, printed and PDF p. 34, defines k-level, extends it to an increasing filtration and bounds the right Sweedler factor of the original ari coproduct."
+    },
+    "dependencies": "Definition 4.2 controls mixed zero indices, Proposition 4.19 identifies the generator action, Proposition 2.1 gives the product, and Definition 1.20, equation (18) and Theorem 4.30 identify the duality.",
+    "domains": "The indices and levels range over all ℕ. Words are finite and may be empty. Polynomials have finite rational support, and all tensors are algebraic over ℚ.",
+    "nonvacuity": "Each filtration accepts the unit and powers of vₖ. The transpose identity forces the unit coordinate when all three words are empty, so the witness carries nonzero coefficients.",
+    "preparer": "site-publication-3234637925d91cc0da083a216cf7224eefde7132",
+    "reviewer": "site-review-is8RuW5-M8-gtSQpDcE_YOygxpBTNvyjZaOSpo1QBxU",
+    "source_sha256": "383abdf155c5ba54d60786577345a02ea53ba0e187e44c7bb85f9d23d0bf04c8",
+    "target_digest": "6516406aca2edada8139e838d6cf43709d591e0280d75a76eb63a882b61dc776"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Annika Burmester",
+      "Ulf Kühn"
+    ],
+    "locator": "§4.4, Conjecture 4.29, printed p. 34 (PDF p. 34).",
+    "path": "README.md",
+    "prior_credit": "Burmester and Kühn posed the conjecture in arXiv:2504.19661v1. The TrureTuring theorem AriCoproductFiltration.result at the cited revision proves the complete right-factor filtration inclusion for the original ari coproduct.",
+    "revision": "3234637925d91cc0da083a216cf7224eefde7132",
+    "sha256": "383abdf155c5ba54d60786577345a02ea53ba0e187e44c7bb85f9d23d0bf04c8"
+  },
+  "source_digest": "383abdf155c5ba54d60786577345a02ea53ba0e187e44c7bb85f9d23d0bf04c8",
+  "sources": {
+    "README.md": {
+      "sha256": "383abdf155c5ba54d60786577345a02ea53ba0e187e44c7bb85f9d23d0bf04c8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators TensorProduct\n\nabbrev BurmesterKuhnAri.Word := FreeMonoid ℕ\nabbrev BurmesterKuhnAri.H := MonoidAlgebra ℚ BurmesterKuhnAri.Word\n\nopen BurmesterKuhnAri\n\nnoncomputable def BurmesterKuhnAri.wordBasis : Module.Basis Word ℚ H :=\n  MonoidAlgebra.basis Word ℚ\n\nnoncomputable def BurmesterKuhnAri.letter (s : ℕ) : H :=\n  wordBasis (FreeMonoid.of s)\n\ndef BurmesterKuhnAri.level (k : ℕ) (w : Word) : ℕ :=\n  w.countP' (· ≠ k)\n\n/-- The binomial factors of Definition 4.2, including the zero index. -/\ndef BurmesterKuhnAri.beta : ℕ → ℕ → ℕ\n  | 0, 0 => 1\n  | 0, _ + 1 => 0\n  | _ + 1, 0 => 0\n  | a + 1, l + 1 => a.choose l\n\nnoncomputable def BurmesterKuhnAri.lowerIndices (A : Word) :\n    Finset (Fin A.toList.length → ℕ) :=\n  Fintype.piFinset fun i => Finset.range (A.toList.get i + 1)\n\nnoncomputable def BurmesterKuhnAri.multiplicity (A : Word) (l : Fin A.toList.length → ℕ) : ℚ :=\n  (-1) ^ ((∑ i, A.toList.get i) + ∑ i, l i) *\n    ∏ i, (beta (A.toList.get i) (l i) : ℚ)\n\nnoncomputable def BurmesterKuhnAri.commutator (p q : H) : H :=\n  p * q - q * p\n\nnoncomputable def BurmesterKuhnAri.nestedBracket (p : H) : List ℕ → H\n  | [] => p\n  | l :: ls => BurmesterKuhnAri.nestedBracket (commutator p (letter l)) ls\n\n/-- The enveloping ari action on a generator from the proof of Proposition 4.19. -/\nnoncomputable def BurmesterKuhnAri.letterAction (A : Word) (s : ℕ) : H := by\n  classical\n  exact if A = 1 then letter s else if s = 0 then 0 else\n    ∑ l ∈ lowerIndices A, multiplicity A l •\n      nestedBracket (letter (s + ∑ i, (A.toList.get i - l i))) (List.ofFn l)\n\n/-- Place each input letter into a single slot and extend by multiplication. -/\nnoncomputable def BurmesterKuhnAri.primitiveUnshuffle (n : ℕ) :\n    Word →* MonoidAlgebra ℚ (Fin n → Word) :=\n  FreeMonoid.lift fun a => ∑ j : Fin n,\n    MonoidAlgebra.single (Function.update (fun _ => 1) j (FreeMonoid.of a)) 1\n\nnoncomputable def BurmesterKuhnAri.orderedTerm\n    (B : Word) (S : Fin (B.toList.length + 1) → Word) : H :=\n  wordBasis (S 0) *\n    (List.ofFn fun j : Fin B.toList.length => letterAction (S j.succ) (B.toList.get j)).prod\n\n/-- The Grossman–Larson product for the ari action, using Proposition 2.1. -/\nnoncomputable def BurmesterKuhnAri.star : H →ₗ[ℚ] H →ₗ[ℚ] H :=\n  wordBasis.constr ℚ fun A => wordBasis.constr ℚ fun B =>\n    ((MonoidAlgebra.basis (Fin (B.toList.length + 1) → Word) ℚ).constr ℚ (orderedTerm B))\n      (primitiveUnshuffle (B.toList.length + 1) A)\n\nnoncomputable def BurmesterKuhnAri.tensorBasis :\n    Module.Basis (Word × Word) ℚ (H ⊗[ℚ] H) :=\n  wordBasis.tensorProduct wordBasis\n\nnoncomputable def BurmesterKuhnAri.pairing : H →ₗ[ℚ] H →ₗ[ℚ] ℚ :=\n  wordBasis.constr ℚ fun A =>\n    (Finsupp.lapply A).comp (MonoidAlgebra.coeffLinearEquiv ℚ).toLinearMap\n\nnoncomputable def BurmesterKuhnAri.filtration (k r : ℕ) : Submodule ℚ H :=\n  Submodule.span ℚ (wordBasis '' {w | level k w ≤ r})\n\nnoncomputable def BurmesterKuhnAri.rightFiltrationImage\n    (k r : ℕ) : Submodule ℚ (H ⊗[ℚ] H) :=\n  LinearMap.range (TensorProduct.map (LinearMap.id : H →ₗ[ℚ] H) (filtration k r).subtype)\n\n/-- Conjecture 4.29 with the coproduct specified by its ordinary transpose coefficients. -/\ndef wishpool_target_prop : Prop :=\n  ∃ D : H →ₗ[ℚ] H ⊗[ℚ] H,\n    (∀ (P : H) (A B : Word),\n      tensorBasis.repr (D P) (A, B) = pairing P (star (wordBasis A) (wordBasis B))) ∧\n    ∀ (k r : ℕ) (P : H), P ∈ filtration k r → D P ∈ rightFiltrationImage k r\n",
+    "state": "preparing",
+    "target_digest": "6516406aca2edada8139e838d6cf43709d591e0280d75a76eb63a882b61dc776"
+  },
+  "target_id": "proposition"
+}
